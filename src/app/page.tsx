@@ -119,7 +119,7 @@ export default function ImvunwaPortfolio() {
 
   const team = [
     { name: "Niyonzima Pascal", role: "Co-Founder & CEO", image: "/image/rwogantambara.jpg" },
-    { name: "Iradukunda Jean Michel", role: "Co-Founder & Stock Manager", image: "/image/IRADUKUNDA.jpg" },
+    { name: "Iradukunda Jean Michel", role: "Co-Founder & Stock Manager and marketing manager", image: "/image/IRADUKUNDA.jpg" },
     { name: "Muhire Gaspard", role: "Co-Founder & Production Manager", image: "/image/muhire.jpg" }
   ];
 

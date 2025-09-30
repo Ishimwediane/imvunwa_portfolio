@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { Building2, Wrench, Lightbulb, Phone, Mail, MapPin, Globe, ChevronRight, CheckCircle2, Award, Users, Target, X } from 'lucide-react';
+import { Building2, Wrench, Lightbulb, Phone, Mail, MapPin, Globe, ChevronRight, CheckCircle2, Award, Users, Target } from 'lucide-react';
 
 export default function ImvunwaPortfolio() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -68,8 +68,7 @@ export default function ImvunwaPortfolio() {
         '/image/furniture/tv_ycqrfw.jpg',
         '/image/furniture/robe_ccbsb2.jpg',
         '/image/furniture/dish_uhzwyv.jpg',
-        '/image/furniture/project2.jpg',
-        '/image/furniture/project4.jpg',
+        
         '/image/furniture/akantu2_hvymtk.jpg',
         '/image/furniture/testimoni_jthlk4.jpg',
         '/image/furniture/shoe_qgicpb.webp',
@@ -96,8 +95,9 @@ export default function ImvunwaPortfolio() {
       label: 'Industrial Machines',
       description: 'Cassava leaf grinders, chicken processing machines, pig feeders, mixers',
       images: [
-        '/image/machines/imachini_sbunsq.jpg',
+        // Order matters: chicken processing, pig feeder, electric stove+oven, grinder
         '/image/machines/imachini2_sqmkr7.jpg',
+        '/image/machines/imachini_sbunsq.jpg',
         '/image/machines/imbabura_gcgs7q.jpg',
         '/image/machines/isombe_ek6jyo.jpg',
       ],
@@ -130,23 +130,8 @@ export default function ImvunwaPortfolio() {
     { icon: <Users className="w-5 h-5" />, title: "Client Focus", desc: "Collaborative from concept to completion" }
   ];
 
-  const testimonials = [
-    {
-      text: "Imvunwa's team went above and beyond to deliver our project on time and within budget. Their attention to detail and commitment to quality are unmatched.",
-      author: "Jean Claude Mugabo",
-      role: "Property Owner"
-    },
-    {
-      text: "Working with IMVUNWA was a game-changer for our business. Their custom machinery solutions increased our productivity by 40%. Highly recommended!",
-      author: "Grace Uwamahoro",
-      role: "Factory Manager"
-    },
-    {
-      text: "From design to execution, IMVUNWA delivered excellence. Their team is professional, skilled, and truly understands client needs. We couldn't be happier!",
-      author: "David Nkurunziza",
-      role: "Commercial Developer"
-    }
-  ];
+  // Sample testimonials kept for future use (unused)
+  const testimonials = [] as const;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -196,9 +181,10 @@ export default function ImvunwaPortfolio() {
   const handleWhatsApp = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const phone = "250787782226"; // IMVUNWA WhatsApp
-    const text = `Hello IMVUNWA,%0A%0AName: ${formName}%0ASubject: ${formSubject || "General Inquiry"}%0AMessage: ${formMessage}`;
+    const message = `Hello IMVUNWA,\n\nName: ${formName}\nSubject: ${formSubject || "General Inquiry"}\nMessage: ${formMessage}`;
+    const text = encodeURIComponent(message);
     const url = `https://wa.me/${phone}?text=${text}`;
-    window.open(url, "_blank");
+    window.location.href = url;
   };
 
   return (
@@ -237,7 +223,7 @@ export default function ImvunwaPortfolio() {
                 Based in Bugesera, Rwanda
               </div>
               <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight mb-6">
-                Building Rwanda's Future with{' '}
+                Building Rwanda&apos;s Future with{' '}
                 <span className="bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
                   Innovation
                 </span>
@@ -378,7 +364,19 @@ export default function ImvunwaPortfolio() {
 
           {/* Project Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {portfolioItems.map((item, idx) => (
+            {portfolioItems.map((item, idx) => {
+              const perMachineDescriptions = [
+                'Chicken Processing Machine: Automates the removal of feathers from poultry after slaughter, streamlining the preparation process.',
+                'Pig Feeder: Provides food to pigs in an efficient, hygienic, and controlled manner, supporting optimal growth.',
+                'Electric Stove integrated with oven: Combined cooking and baking solution for efficient food preparation.',
+                'Cassava Leaf Grinder: Grinds cassava leaves for dishes like isombe.',
+              ];
+              const isMachine = item.id === 'machines';
+              const machineIndex = isMachine ? categoryImages.machines.images.indexOf(item.src) : -1;
+              const overlayDesc = isMachine && machineIndex >= 0
+                ? perMachineDescriptions[machineIndex] || categoryImages[item.id].description
+                : categoryImages[item.id].description;
+              return (
               <div key={idx} className="group relative rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img 
@@ -388,17 +386,17 @@ export default function ImvunwaPortfolio() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-full group-hover:translate-y-0 transition-transform">
-                    <p className="text-sm">{categoryImages[item.id].description}</p>
+                    <p className="text-sm">{overlayDesc}</p>
                   </div>
                 </div>
                 <div className="p-5">
                   <div className="inline-block px-3 py-1 bg-orange-100 text-orange-600 text-xs font-semibold rounded-full mb-2">
                     {categoryImages[item.id].label}
                   </div>
-                  <h3 className="font-bold text-gray-900 text-lg">Project {idx + 1}</h3>
+                  {/* Intentionally no project numbering */}
                 </div>
               </div>
-            ))}
+            );})}
           </div>
         </div>
       </section>
@@ -411,18 +409,26 @@ export default function ImvunwaPortfolio() {
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-4">Our Team</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {team.map((person, idx) => (
-              <div key={idx} className="group">
-                <div className="relative rounded-2xl overflow-hidden aspect-[3/4] mb-4 shadow-md hover:shadow-2xl transition-all">
-                  <img src={person.image} alt={person.name} className="w-full h-full object-cover object-center" />
+          <div className="grid md:grid-cols-3 gap-6">
+            {team.map((person, idx) => {
+              const facePositions: Record<string, string> = {
+                'Niyonzima Pascal': '50% 10%',
+                'Iradukunda Jean Michel': '50% 15%',
+                'Muhire Gaspard': '50% 15%',
+              };
+              const objectPosition = facePositions[person.name] || '50% 20%';
+              return (
+                <div key={idx} className="group">
+                  <div className="relative rounded-xl overflow-hidden h-52 md:h-60 mb-3 shadow hover:shadow-xl transition-all max-w-xs mx-auto">
+                    <img src={person.image} alt={person.name} className="w-full h-full object-cover" style={{ objectPosition }} />
+                  </div>
+                  <div className="text-center px-2">
+                    <h3 className="text-base font-semibold text-gray-900 mb-0.5">{person.name}</h3>
+                    <p className="text-xs text-gray-600">{person.role}</p>
+                  </div>
                 </div>
-                <div className="text-center px-2">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-1">{person.name}</h3>
-                  <p className="text-sm text-gray-600">{person.role}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -439,10 +445,10 @@ export default function ImvunwaPortfolio() {
             {[ 
               { text: "Imvunwa delivered beautiful and durable furniture for our home. Excellent service and finishing!", author: "Ishimwe Diane", role: "Home Furniture Client" },
               { text: "They supported St Mary Montessori Rubavu with outstanding metal fabrication during our school build.", author: "St Mary Montessori Rubavu", role: "School Construction" },
-              { text: "Reliable supply of classroom chairs and metal works for GS schools. Strong quality and on-time.", author: "GS Schools", role: "Education Procurement" }
+              { text: "Reliable supply of classroom chairs and metal works for GS Muhaza/TSS. Strong quality and on-time.", author: "GS Muhaza/TSS", role: "Education Procurement" }
             ].map((testimonial, idx) => (
               <div key={idx} className="relative rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 p-8 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
-                <div className="absolute top-6 left-6 text-white/20 text-6xl font-serif">"</div>
+                <div className="absolute top-6 left-6 text-white/20 text-6xl font-serif">&quot;</div>
                 <div className="relative z-10">
                   <p className="text-white leading-relaxed italic mb-6 text-sm">
                     {testimonial.text}
@@ -470,10 +476,10 @@ export default function ImvunwaPortfolio() {
             <div>
               <span className="text-orange-600 font-semibold text-sm tracking-wider uppercase">Get In Touch</span>
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-4 mb-6">
-                Let's Build Something Great Together
+                Let&apos;s Build Something Great Together
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                Ready to start your project? Contact us today and let's discuss how we can bring your vision to life.
+                Ready to start your project? Contact us today and let&apos;s discuss how we can bring your vision to life.
               </p>
               
               <div className="space-y-6">
@@ -538,8 +544,8 @@ export default function ImvunwaPortfolio() {
                   <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
                   <textarea value={formMessage} onChange={(e) => setFormMessage(e.target.value)} required rows={4} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all resize-none" placeholder="Tell us about your project..."></textarea>
                 </div>
-                <button type="submit" className="w-full px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium shadow-lg shadow-green-600/30">
-                  Send via WhatsApp
+                <button type="submit" className="w-full px-6 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors font-medium shadow-lg shadow-orange-600/30">
+                  Send
                 </button>
               </form>
             </div>
@@ -556,7 +562,7 @@ export default function ImvunwaPortfolio() {
                 <img src="/image/logo.jpg" alt="IMVUNWA logo" className="w-10 h-10 rounded-lg object-cover" />
                 <span className="text-2xl font-bold">IMVUNWA</span>
               </div>
-              <p className="text-gray-400">Building Rwanda's Future with Innovation</p>
+              <p className="text-gray-400">Building Rwanda&apos;s Future with Innovation</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm">
               <div>

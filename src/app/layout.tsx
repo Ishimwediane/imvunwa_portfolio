@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "IMVUNWA Business Group Ltd.",
   description:
-    "Construction, renovation, manufacturing, design solutions in Kigali. Painting, flooring, signage, lighting, carpentry, welding.",
+    "Construction, renovation, manufacturing, design solutions in Rwanda. Painting, flooring, signage, lighting, carpentry, welding.",
 };
 
 export default function RootLayout({
@@ -51,7 +51,7 @@ export default function RootLayout({
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <p>© {new Date().getFullYear()} IMVUNWA Business Group Ltd.</p>
               <p>
-                Kigali, Rwanda · <a href="mailto:imvunwabusinessgroup@gmail.com" className="underline">imvunwabusinessgroup@gmail.com</a> · +250 787 782 226
+                Bugesera, Rwanda · <a href="mailto:imvunwabusinessgroup@gmail.com" className="underline">imvunwabusinessgroup@gmail.com</a> · +250 787 782 226
               </p>
             </div>
           </div>
